@@ -252,8 +252,16 @@
   >
     <a-light type="ambient" intensity="1.2"></a-light>
 
+    <!-- Fondo fijo con fondo.jpg (no gira al mover las láminas) -->
+    <a-sky
+      id="fondo-cielo-3d"
+      color="#f1f5f9"
+      radius="30"
+      material="shader: flat; side: back"
+    ></a-sky>
+
     <a-entity id="escena-movil" position="0 0.05 -3.1" rotation="0 0 0" scale="1 1 1">
-      <!-- 1. Lámina izquierda: Imagen real (imagen.jpg / imagen.png) -->
+      <!-- 1. Lámina izquierda: imagen.jpg -->
       <a-plane
         id="plano-imagen-3d"
         position="-1.22 0.06 0"
@@ -293,7 +301,6 @@
           height="0.71"
         ></a-video>
 
-        <!-- Barra integrada de Play/Pausa y progreso debajo del video -->
         <a-plane
           id="barra-controles-video-3d"
           class="interactivo-3d"
@@ -370,6 +377,7 @@
     ];
 
     const escenaMovil = document.querySelector("#escena-movil");
+    const fondoCielo3d = document.querySelector("#fondo-cielo-3d");
     const planoImagen3d = document.querySelector("#plano-imagen-3d");
     const planoPdf3d = document.querySelector("#plano-pdf-3d");
     const video3dMesh = document.querySelector("#video-3d-mesh");
@@ -381,14 +389,34 @@
     const panelTexto = document.querySelector("#panel-texto");
     const btnLeerVoz = document.querySelector("#btn-leer-voz");
 
-    // 1. Cargar imagen real desde la carpeta (imagen.jpg, imagen.png, portada.jpg o portada.png)
+    // 0. Cargar fondo.jpg o fondo.png si existe; si no, conserva el gris claro #f1f5f9
+    function cargarFondoReal() {
+      const rutasFondo = ["./fondo.jpg", "./fondo.png", "./fondo.jpeg"];
+      let idxFondo = 0;
+
+      function probarFondo() {
+        if (idxFondo >= rutasFondo.length) return;
+        const ruta = rutasFondo[idxFondo++];
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          fondoCielo3d.setAttribute("material", "src", ruta);
+          fondoCielo3d.setAttribute("color", "#ffffff");
+        };
+        img.onerror = probarFondo;
+        img.src = ruta + "?t=" + Date.now();
+      }
+
+      probarFondo();
+    }
+
+    // 1. Cargar imagen.jpg o imagen.png en la lámina izquierda
     function cargarImagenReal() {
-      const rutasCandidatas = ["./imagen.jpg", "./imagen.png", "./portada.jpg", "./portada.png"];
+      const rutasCandidatas = ["./imagen.jpg", "./imagen.png", "./Imagen.jpg", "./Imagen.png"];
       let intento = 0;
 
       function probarSiguiente() {
         if (intento >= rutasCandidatas.length) {
-          // Si aún no hay archivo de imagen en la carpeta, dibujar aviso claro
           const c = document.createElement("canvas");
           c.width = 600;
           c.height = 800;
@@ -468,7 +496,6 @@
       const areaTextoH = H - headerH - footerH - 24;
       const maxAnchoTexto = W - 88;
 
-      // Construir todas las líneas del tema
       ctxPdf.font = "bold 28px Arial";
       const lineasTitulo = envolverTexto(ctxPdf, t.titulo, maxAnchoTexto);
 
@@ -482,11 +509,9 @@
       maxScrollPdf = Math.max(0, altoTotalContenido - areaTextoH);
       scrollPdf = Math.max(0, Math.min(maxScrollPdf, scrollPdf));
 
-      // Fondo hoja blanca
       ctxPdf.fillStyle = "#ffffff";
       ctxPdf.fillRect(0, 0, W, H);
 
-      // Área recortada para texto con scroll
       ctxPdf.save();
       ctxPdf.beginPath();
       ctxPdf.rect(24, areaTextoTop, W - 64, areaTextoH);
@@ -514,7 +539,7 @@
 
       ctxPdf.restore();
 
-      // Barra de scroll visual a la derecha de la hoja PDF
+      // Barra de scroll a la derecha de la hoja PDF
       const trackX = W - 26;
       const trackY = areaTextoTop;
       const trackW = 12;
@@ -531,14 +556,12 @@
       ctxPdf.fillStyle = "#0284c7";
       ctxPdf.fillRect(trackX, thumbY, trackW, thumbH);
 
-      // Encabezado fijo del PDF
       ctxPdf.fillStyle = "#f1f5f9";
       ctxPdf.fillRect(0, 0, W, headerH);
       ctxPdf.fillStyle = "#0284c7";
       ctxPdf.font = "bold 18px Arial";
       ctxPdf.fillText(`PDF · SECCIÓN ${idx + 1} DE ${temas.length} (DESLIZA PARA SCROLL)`, 36, 42);
 
-      // Pie fijo del PDF
       ctxPdf.fillStyle = "#f8fafc";
       ctxPdf.fillRect(0, H - footerH, W, footerH);
       ctxPdf.fillStyle = "#64748b";
@@ -583,7 +606,6 @@
       ctxBarraVideo.fillStyle = "#1e293b";
       ctxBarraVideo.fillRect(0, 0, 640, 84);
 
-      // Botón Play / Pausa
       ctxBarraVideo.fillStyle = "#0284c7";
       ctxBarraVideo.fillRect(14, 14, 118, 56);
       ctxBarraVideo.fillStyle = "#ffffff";
@@ -591,7 +613,6 @@
       ctxBarraVideo.textAlign = "center";
       ctxBarraVideo.fillText(pausado ? "▶ PLAY" : "❚❚ PAUSA", 73, 50);
 
-      // Pista de progreso
       const barX = 152;
       const barY = 35;
       const barW = 345;
@@ -601,7 +622,6 @@
       ctxBarraVideo.fillStyle = "#38bdf8";
       ctxBarraVideo.fillRect(barX, barY, barW * pct, barH);
 
-      // Tiempo
       ctxBarraVideo.fillStyle = "#e2e8f0";
       ctxBarraVideo.font = "bold 18px Arial";
       ctxBarraVideo.textAlign = "right";
@@ -644,10 +664,9 @@
 
     setInterval(dibujarBarraVideo, 350);
 
-    // Control de estado y navegación de secciones
     let idx = 0;
     let arrastrando = false;
-    let modoGesto = null; // "rotar" | "mover" | "scroll-pdf" | "zoom"
+    let modoGesto = null;
     let lastX = 0;
     let lastY = 0;
     let pinchDist = null;
@@ -852,6 +871,7 @@
     });
 
     document.querySelector("#escena-aframe").addEventListener("loaded", () => {
+      cargarFondoReal();
       cargarImagenReal();
       mostrarTema(0);
       dibujarBarraVideo();
