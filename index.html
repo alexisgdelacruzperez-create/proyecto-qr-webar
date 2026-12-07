@@ -39,6 +39,12 @@
       pointer-events: none;
     }
 
+    .grupo-der {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
     .btn-top {
       pointer-events: auto;
       background: #ffffff;
@@ -59,7 +65,7 @@
     }
 
     .chip-centro {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: #334155;
       border: 1px solid #e2e8f0;
       border-radius: 999px;
@@ -208,7 +214,10 @@
   <div class="top-bar">
     <button class="btn-top btn-primario" id="btn-abrir-panel">Temas / Texto</button>
     <div class="chip-centro" id="titulo-seccion">1. Desempeño Humano</div>
-    <button class="btn-top" id="btn-reset">Centrar</button>
+    <div class="grupo-der">
+      <button class="btn-top" id="btn-play-3d">▶ Video 3D</button>
+      <button class="btn-top" id="btn-reset">Centrar</button>
+    </div>
   </div>
 
   <div id="panel-texto">
@@ -248,23 +257,44 @@
   >
     <a-light type="ambient" intensity="1.2"></a-light>
 
-    <a-entity id="escena-movil" position="0 0 -3.5" rotation="0 0 0" scale="1 1 1">
-      <a-plane position="-1.15 0.1 0" rotation="0 12 0" width="1.2" height="1.6" color="#ffffff" material="shader: flat; side: double">
-        <a-plane position="0 0.58 0.01" width="1.04" height="0.24" color="#dbeafe" material="shader: flat"></a-plane>
-        <a-plane position="-0.28 0.12 0.01" width="0.44" height="0.48" color="#eff6ff" material="shader: flat"></a-plane>
-        <a-plane position="0.28 0.12 0.01" width="0.44" height="0.48" color="#f0f9ff" material="shader: flat"></a-plane>
-        <a-plane position="0 -0.42 0.01" width="1.04" height="0.42" color="#f8fafc" material="shader: flat"></a-plane>
-      </a-plane>
+    <a-entity id="escena-movil" position="0 0 -3.2" rotation="0 0 0" scale="1 1 1">
+      <!-- 1. Lámina izquierda: Imagen / Infografía visual -->
+      <a-plane
+        id="plano-imagen-3d"
+        position="-1.18 0.08 0"
+        rotation="0 12 0"
+        width="1.22"
+        height="1.62"
+        color="#ffffff"
+        material="shader: flat; side: double"
+      ></a-plane>
 
-      <a-plane position="0.05 -0.05 0.08" width="1.15" height="1.6" color="#ffffff" material="shader: flat; side: double">
-        <a-plane position="0 0.52 0.01" width="0.92" height="0.06" color="#cbd5e1" material="shader: flat"></a-plane>
-        <a-plane position="-0.1 0.38 0.01" width="0.72" height="0.05" color="#e2e8f0" material="shader: flat"></a-plane>
-        <a-plane position="0 0.12 0.01" width="0.92" height="0.32" color="#f8fafc" material="shader: flat"></a-plane>
-        <a-plane position="0 -0.35 0.01" width="0.92" height="0.4" color="#f8fafc" material="shader: flat"></a-plane>
-      </a-plane>
+      <!-- 2. Lámina central: Documento / PDF con texto legible -->
+      <a-plane
+        id="plano-pdf-3d"
+        position="0.02 -0.04 0.08"
+        width="1.22"
+        height="1.62"
+        color="#ffffff"
+        material="shader: flat; side: double"
+      ></a-plane>
 
-      <a-plane position="1.32 -0.18 -0.05" rotation="0 -16 0" width="1.28" height="0.82" color="#1e293b" material="shader: flat; side: double">
-        <a-plane position="0 0 0.015" width="1.14" height="0.66" color="#0f172a" material="shader: flat"></a-plane>
+      <!-- 3. Tarjeta derecha: Reproductor 3D de video.mp4 -->
+      <a-plane
+        position="1.36 -0.16 -0.05"
+        rotation="0 -16 0"
+        width="1.36"
+        height="0.86"
+        color="#0f172a"
+        material="shader: flat; side: double"
+      >
+        <a-video
+          id="video-3d-mesh"
+          src="./video.mp4"
+          position="0 0 0.015"
+          width="1.24"
+          height="0.7"
+        ></a-video>
       </a-plane>
     </a-entity>
 
@@ -275,13 +305,15 @@
     const temas = [
       {
         titulo: "1. Desempeño Humano",
+        resumen: "MHP (Perceptual, Cognitivo, Motor), GOMS y Ley de Hick-Hyman.",
         parrafos: [
-          "Analiza cómo las personas perciben, procesan y responden ante un sistema interactivo en velocidad, precisión y resistencia al error mediante el Model Human Processor (MHP: perceptual, cognitivo y motor).",
+          "Analiza cómo las personas perciben, procesan y responden ante un sistema interactivo en velocidad, precisión y resistencia al error mediante el Model Human Processor (MHP).",
           "Incluye modelos predictivos como GOMS y la Ley de Hick-Hyman, donde el tiempo de elección crece logarítmicamente al aumentar las opciones."
         ]
       },
       {
         titulo: "2. Percepción",
+        resumen: "Gestalt, visión foveal/periférica, ceguera al cambio y significantes.",
         parrafos: [
           "Proceso activo de organización visual mediante leyes de la Gestalt (proximidad, similitud, continuidad, cierre y figura-fondo).",
           "Considera visión foveal y periférica, ceguera al cambio y la diferencia entre affordances y significantes."
@@ -289,6 +321,7 @@
       },
       {
         titulo: "3. Cognición y Memoria",
+        resumen: "Memoria sensorial, de trabajo y a largo plazo; chunking y carga cognitiva.",
         parrafos: [
           "Involucra memoria sensorial, memoria de trabajo y memoria a largo plazo, favoreciendo el reconocimiento sobre el recuerdo.",
           "Reduce la carga cognitiva extrínseca con chunking, metáforas claras y revelación progresiva."
@@ -296,6 +329,7 @@
       },
       {
         titulo: "4. Habilidades Motoras",
+        resumen: "Ley de Fitts, interacción táctil y Ley de Steering en trayectorias.",
         parrafos: [
           "La Ley de Fitts relaciona distancia y tamaño del objetivo al apuntar; en pantallas táctiles importa el tamaño del dedo y el espaciado.",
           "En recorridos estrechos, la Ley de Steering indica mayor dificultad al alargar o estrechar el canal."
@@ -303,6 +337,7 @@
       },
       {
         titulo: "5. Voz y Palabras",
+        resumen: "Computación con palabras (Zadeh), reconocimiento ASR y síntesis TTS.",
         parrafos: [
           "Computación con palabras (Lotfi Zadeh), reconocimiento de voz (ASR) y síntesis de voz (TTS) acercan la interfaz al lenguaje natural.",
           "Requieren manejar ruido, descubribilidad de comandos y naturalidad en la entonación."
@@ -310,6 +345,7 @@
       },
       {
         titulo: "6. Interfaces Mente-Computadora",
+        resumen: "Señales neuronales, EEG/fNIRS, retroalimentación y ética BCI.",
         parrafos: [
           "Las BCI conectan la actividad cerebral con dispositivos externos mediante captura, filtrado, decodificación y retroalimentación.",
           "Se dividen en no invasivas (EEG, fNIRS), semi-invasivas e invasivas, con retos éticos y de privacidad."
@@ -317,6 +353,7 @@
       },
       {
         titulo: "7. Interfaces Emergentes",
+        resumen: "Computación espacial/XR, interfaces tangibles, hápticas y agentes IA.",
         parrafos: [
           "Incluyen computación espacial y XR, interfaces tangibles, hápticas, multimodales, vestibles y agentes con IA.",
           "Priorizan confort visual, previsibilidad y control del usuario."
@@ -325,6 +362,9 @@
     ];
 
     const escenaMovil = document.querySelector("#escena-movil");
+    const planoImagen3d = document.querySelector("#plano-imagen-3d");
+    const planoPdf3d = document.querySelector("#plano-pdf-3d");
+    const video3dMesh = document.querySelector("#video-3d-mesh");
     const tituloSeccion = document.querySelector("#titulo-seccion");
     const indicadorNum = document.querySelector("#indicador-num");
     const subtituloTema = document.querySelector("#subtitulo-tema");
@@ -333,6 +373,106 @@
     const cajaVideo = document.querySelector("#caja-video");
     const videoPlayer = document.querySelector("#video-player");
     const btnLeerVoz = document.querySelector("#btn-leer-voz");
+    const btnPlay3d = document.querySelector("#btn-play-3d");
+
+    // Canvas ocultos para generar texturas de Imagen y Hoja PDF en 3D
+    const canvasImg = document.createElement("canvas");
+    canvasImg.width = 600;
+    canvasImg.height = 800;
+    const ctxImg = canvasImg.getContext("2d");
+
+    const canvasPdf = document.createElement("canvas");
+    canvasPdf.width = 600;
+    canvasPdf.height = 800;
+    const ctxPdf = canvasPdf.getContext("2d");
+
+    function escribirLineas(ctx, texto, x, y, maxWidth, lineHeight) {
+      const palabras = texto.split(" ");
+      let linea = "";
+      let posY = y;
+      for (let i = 0; i < palabras.length; i++) {
+        const prueba = linea + palabras[i] + " ";
+        if (ctx.measureText(prueba).width > maxWidth && i > 0) {
+          ctx.fillText(linea.trim(), x, posY);
+          linea = palabras[i] + " ";
+          posY += lineHeight;
+        } else {
+          linea = prueba;
+        }
+      }
+      if (linea.trim()) {
+        ctx.fillText(linea.trim(), x, posY);
+        posY += lineHeight;
+      }
+      return posY;
+    }
+
+    function actualizarTexturas3D(tema, numero) {
+      // 1. Textura de Imagen / Infografía
+      ctxImg.fillStyle = "#ffffff";
+      ctxImg.fillRect(0, 0, canvasImg.width, canvasImg.height);
+
+      ctxImg.fillStyle = "#0284c7";
+      ctxImg.fillRect(36, 36, 528, 120);
+      ctxImg.fillStyle = "#ffffff";
+      ctxImg.font = "bold 24px Arial";
+      ctxImg.fillText("IMAGEN · ESQUEMA VISUAL", 56, 86);
+      ctxImg.font = "18px Arial";
+      ctxImg.fillText("TEMA II · IHC", 56, 124);
+
+      ctxImg.fillStyle = "#e0f2fe";
+      ctxImg.fillRect(36, 184, 250, 220);
+      ctxImg.fillStyle = "#dcfce7";
+      ctxImg.fillRect(314, 184, 250, 220);
+
+      ctxImg.fillStyle = "#0369a1";
+      ctxImg.font = "bold 20px Arial";
+      ctxImg.fillText("Factor Clave", 54, 224);
+      ctxImg.fillStyle = "#15803d";
+      ctxImg.fillText("Aplicación", 332, 224);
+
+      ctxImg.fillStyle = "#1e293b";
+      ctxImg.font = "18px Arial";
+      escribirLineas(ctxImg, tema.resumen, 54, 260, 215, 26);
+      escribirLineas(ctxImg, "Interacción 3D sin cámara con panel, audio y video.", 332, 260, 215, 26);
+
+      ctxImg.fillStyle = "#f8fafc";
+      ctxImg.fillRect(36, 432, 528, 320);
+      ctxImg.strokeStyle = "#cbd5e1";
+      ctxImg.strokeRect(36, 432, 528, 320);
+      ctxImg.fillStyle = "#334155";
+      ctxImg.font = "bold 20px Arial";
+      ctxImg.fillText("Vista Previa de Lámina", 56, 474);
+      ctxImg.font = "18px Arial";
+      escribirLineas(ctxImg, tema.parrafos[0], 56, 514, 488, 28);
+
+      planoImagen3d.setAttribute("material", "src", canvasImg.toDataURL("image/png"));
+
+      // 2. Textura de Documento / PDF con texto
+      ctxPdf.fillStyle = "#ffffff";
+      ctxPdf.fillRect(0, 0, canvasPdf.width, canvasPdf.height);
+
+      ctxPdf.fillStyle = "#f1f5f9";
+      ctxPdf.fillRect(0, 0, canvasPdf.width, 54);
+      ctxPdf.fillStyle = "#475569";
+      ctxPdf.font = "bold 16px Arial";
+      ctxPdf.fillText(`DOCUMENTO PDF · PÁGINA ${numero} DE ${temas.length}`, 36, 34);
+
+      ctxPdf.fillStyle = "#0f172a";
+      ctxPdf.font = "bold 28px Arial";
+      let yActual = escribirLineas(ctxPdf, tema.titulo, 36, 98, 528, 36);
+
+      ctxPdf.fillStyle = "#334155";
+      ctxPdf.font = "19px Arial";
+      yActual = escribirLineas(ctxPdf, tema.parrafos[0], 36, yActual + 18, 528, 29);
+      escribirLineas(ctxPdf, tema.parrafos[1], 36, yActual + 14, 528, 29);
+
+      ctxPdf.fillStyle = "#94a3b8";
+      ctxPdf.font = "15px Arial";
+      ctxPdf.fillText("Alexis Gabriel De la Cruz Perez · 16-EISN-1-171", 36, 764);
+
+      planoPdf3d.setAttribute("material", "src", canvasPdf.toDataURL("image/png"));
+    }
 
     let idx = 0;
     let arrastrando = false;
@@ -354,43 +494,50 @@
       indicadorNum.textContent = `${idx + 1} of ${temas.length}`;
       subtituloTema.textContent = t.titulo;
       parrafosTema.innerHTML = t.parrafos.map((p) => `<p>${p}</p>`).join("");
+      actualizarTexturas3D(t, idx + 1);
     }
 
     document.querySelector("#btn-ant").addEventListener("click", () => mostrarTema(idx - 1));
     document.querySelector("#btn-sig").addEventListener("click", () => mostrarTema(idx + 1));
 
     document.querySelector("#btn-reset").addEventListener("click", () => {
-      escenaMovil.setAttribute("position", { x: 0, y: 0, z: -3.5 });
+      escenaMovil.setAttribute("position", { x: 0, y: 0, z: -3.2 });
       escenaMovil.setAttribute("rotation", { x: 0, y: 0, z: 0 });
       escenaMovil.setAttribute("scale", { x: 1, y: 1, z: 1 });
     });
 
+    btnPlay3d.addEventListener("click", () => {
+      const vid = video3dMesh.components.material && video3dMesh.components.material.material.map && video3dMesh.components.material.material.map.image;
+      const targetVideo = vid || videoPlayer;
+      if (targetVideo.paused) {
+        targetVideo.muted = false;
+        targetVideo.play().catch(() => {});
+        btnPlay3d.textContent = "❚❚ Pausar 3D";
+      } else {
+        targetVideo.pause();
+        btnPlay3d.textContent = "▶ Video 3D";
+      }
+    });
+
     mostrarTema(0);
 
-    // Zoom dirigido exactamente hacia el punto (clientX, clientY)
     function aplicarZoomHaciaPunto(clientX, clientY, deltaZoom) {
       const p = escenaMovil.getAttribute("position");
       const zAnterior = p.z;
       const zNuevo = Math.min(-1.2, Math.max(-7.5, zAnterior + deltaZoom));
       const cambioZ = zNuevo - zAnterior;
 
-      // Normalizar posición del puntero respecto al centro (-1 a 1)
       const nx = ((clientX / window.innerWidth) - 0.5) * 2;
       const ny = (0.5 - (clientY / window.innerHeight)) * 2;
-
-      // Al acercar (cambioZ > 0), desplazar en dirección opuesta al cursor para enfocar ese punto
       const factorEnfoque = cambioZ * 0.85;
-      const xNuevo = p.x - nx * factorEnfoque;
-      const yNuevo = p.y - ny * factorEnfoque;
 
       escenaMovil.setAttribute("position", {
-        x: Math.max(-3.5, Math.min(3.5, xNuevo)),
-        y: Math.max(-2.5, Math.min(2.5, yNuevo)),
+        x: Math.max(-3.5, Math.min(3.5, p.x - nx * factorEnfoque)),
+        y: Math.max(-2.5, Math.min(2.5, p.y - ny * factorEnfoque)),
         z: zNuevo
       });
     }
 
-    // PC: clic izquierdo rota, clic derecho mueve, rueda hace zoom al punto del cursor
     window.addEventListener("mousedown", (e) => {
       if (e.target.closest("button") || e.target.closest("#panel-texto") || e.target.closest("#barra-inferior")) return;
       arrastrando = true;
@@ -432,11 +579,9 @@
 
     window.addEventListener("wheel", (e) => {
       if (e.target.closest("#panel-texto")) return;
-      const deltaZoom = -e.deltaY * 0.0025;
-      aplicarZoomHaciaPunto(e.clientX, e.clientY, deltaZoom);
+      aplicarZoomHaciaPunto(e.clientX, e.clientY, -e.deltaY * 0.0025);
     }, { passive: true });
 
-    // Celular: 1 dedo rota, 2 dedos hacen zoom hacia el centro entre ambos dedos
     function distDedos(t1, t2) {
       return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
     }
