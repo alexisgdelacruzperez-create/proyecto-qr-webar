@@ -249,7 +249,6 @@
     <a-light type="ambient" intensity="1.2"></a-light>
 
     <a-entity id="escena-movil" position="0 0 -3.5" rotation="0 0 0" scale="1 1 1">
-      <!-- Lámina izquierda -->
       <a-plane position="-1.15 0.1 0" rotation="0 12 0" width="1.2" height="1.6" color="#ffffff" material="shader: flat; side: double">
         <a-plane position="0 0.58 0.01" width="1.04" height="0.24" color="#dbeafe" material="shader: flat"></a-plane>
         <a-plane position="-0.28 0.12 0.01" width="0.44" height="0.48" color="#eff6ff" material="shader: flat"></a-plane>
@@ -257,7 +256,6 @@
         <a-plane position="0 -0.42 0.01" width="1.04" height="0.42" color="#f8fafc" material="shader: flat"></a-plane>
       </a-plane>
 
-      <!-- Lámina central -->
       <a-plane position="0.05 -0.05 0.08" width="1.15" height="1.6" color="#ffffff" material="shader: flat; side: double">
         <a-plane position="0 0.52 0.01" width="0.92" height="0.06" color="#cbd5e1" material="shader: flat"></a-plane>
         <a-plane position="-0.1 0.38 0.01" width="0.72" height="0.05" color="#e2e8f0" material="shader: flat"></a-plane>
@@ -265,7 +263,6 @@
         <a-plane position="0 -0.35 0.01" width="0.92" height="0.4" color="#f8fafc" material="shader: flat"></a-plane>
       </a-plane>
 
-      <!-- Tarjeta derecha -->
       <a-plane position="1.32 -0.18 -0.05" rotation="0 -16 0" width="1.28" height="0.82" color="#1e293b" material="shader: flat; side: double">
         <a-plane position="0 0 0.015" width="1.14" height="0.66" color="#0f172a" material="shader: flat"></a-plane>
       </a-plane>
@@ -370,7 +367,30 @@
 
     mostrarTema(0);
 
-    // PC: clic izquierdo mueve/gira, clic derecho traslada, rueda hace zoom
+    // Zoom dirigido exactamente hacia el punto (clientX, clientY)
+    function aplicarZoomHaciaPunto(clientX, clientY, deltaZoom) {
+      const p = escenaMovil.getAttribute("position");
+      const zAnterior = p.z;
+      const zNuevo = Math.min(-1.2, Math.max(-7.5, zAnterior + deltaZoom));
+      const cambioZ = zNuevo - zAnterior;
+
+      // Normalizar posición del puntero respecto al centro (-1 a 1)
+      const nx = ((clientX / window.innerWidth) - 0.5) * 2;
+      const ny = (0.5 - (clientY / window.innerHeight)) * 2;
+
+      // Al acercar (cambioZ > 0), desplazar en dirección opuesta al cursor para enfocar ese punto
+      const factorEnfoque = cambioZ * 0.85;
+      const xNuevo = p.x - nx * factorEnfoque;
+      const yNuevo = p.y - ny * factorEnfoque;
+
+      escenaMovil.setAttribute("position", {
+        x: Math.max(-3.5, Math.min(3.5, xNuevo)),
+        y: Math.max(-2.5, Math.min(2.5, yNuevo)),
+        z: zNuevo
+      });
+    }
+
+    // PC: clic izquierdo rota, clic derecho mueve, rueda hace zoom al punto del cursor
     window.addEventListener("mousedown", (e) => {
       if (e.target.closest("button") || e.target.closest("#panel-texto") || e.target.closest("#barra-inferior")) return;
       arrastrando = true;
@@ -412,14 +432,20 @@
 
     window.addEventListener("wheel", (e) => {
       if (e.target.closest("#panel-texto")) return;
-      const p = escenaMovil.getAttribute("position");
-      const zNuevo = Math.min(-1.5, Math.max(-7, p.z - e.deltaY * 0.002));
-      escenaMovil.setAttribute("position", { x: p.x, y: p.y, z: zNuevo });
+      const deltaZoom = -e.deltaY * 0.0025;
+      aplicarZoomHaciaPunto(e.clientX, e.clientY, deltaZoom);
     }, { passive: true });
 
-    // Celular: 1 dedo rota/mueve, 2 dedos zoom
+    // Celular: 1 dedo rota, 2 dedos hacen zoom hacia el centro entre ambos dedos
     function distDedos(t1, t2) {
       return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+    }
+
+    function centroDedos(t1, t2) {
+      return {
+        x: (t1.clientX + t2.clientX) / 2,
+        y: (t1.clientY + t2.clientY) / 2
+      };
     }
 
     window.addEventListener("touchstart", (e) => {
@@ -454,9 +480,8 @@
         const actual = distDedos(e.touches[0], e.touches[1]);
         const delta = actual - pinchDist;
         pinchDist = actual;
-        const p = escenaMovil.getAttribute("position");
-        const zNuevo = Math.min(-1.5, Math.max(-7, p.z + delta * 0.008));
-        escenaMovil.setAttribute("position", { x: p.x, y: p.y, z: zNuevo });
+        const centro = centroDedos(e.touches[0], e.touches[1]);
+        aplicarZoomHaciaPunto(centro.x, centro.y, delta * 0.008);
       }
     }, { passive: true });
 
