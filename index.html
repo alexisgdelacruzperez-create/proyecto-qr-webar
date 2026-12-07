@@ -14,8 +14,11 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
       font-family: Arial, Helvetica, sans-serif;
       background: #f1f5f9;
@@ -23,147 +26,126 @@
       touch-action: none;
     }
 
-    a-scene, canvas {
-      touch-action: none !important;
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
     }
 
-    .top-chip {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 20;
+    .btn-top {
+      pointer-events: auto;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn-primario {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+
+    .chip-centro {
       background: rgba(255, 255, 255, 0.92);
       color: #334155;
       border: 1px solid #e2e8f0;
       border-radius: 999px;
-      padding: 8px 16px;
+      padding: 7px 14px;
       font-size: 12px;
-      font-weight: 600;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      font-weight: bold;
       white-space: nowrap;
-      pointer-events: none;
-    }
-
-    #btn-centrar {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 20;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.94);
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #btn-texto {
-      position: fixed;
-      top: 16px;
-      left: 16px;
-      z-index: 20;
-      background: #0284c7;
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 9px 14px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
 
     #barra-inferior {
       position: fixed;
-      bottom: 20px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 20;
+      z-index: 30;
       display: flex;
       align-items: center;
-      gap: 14px;
-      background: rgba(255, 255, 255, 0.95);
+      gap: 12px;
+      background: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 999px;
-      padding: 8px 14px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+      padding: 7px 14px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
     }
 
-    .nav-flecha {
-      background: #f1f5f9;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
+    .flecha {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      width: 34px;
-      height: 34px;
-      font-size: 16px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 15px;
       font-weight: bold;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    #contador-paso {
-      font-size: 13px;
+    #contador {
+      font-size: 12px;
       font-weight: bold;
-      color: #1e293b;
-      min-width: 58px;
+      min-width: 54px;
       text-align: center;
     }
 
-    #info-panel {
+    #panel-texto {
       position: fixed;
-      bottom: 74px;
+      bottom: 70px;
       left: 50%;
       transform: translateX(-50%);
       width: 94%;
       max-width: 520px;
-      max-height: 70vh;
+      max-height: 68vh;
       background: #ffffff;
       color: #0f172a;
-      padding: 16px;
-      border-radius: 18px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
       border: 1px solid #e2e8f0;
-      z-index: 25;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+      z-index: 40;
       display: none;
       flex-direction: column;
       gap: 10px;
       touch-action: auto;
     }
 
-    .panel-header {
+    .panel-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
     }
 
-    .autor-tag {
-      font-size: 11px;
-      color: #64748b;
-      margin-bottom: 2px;
-    }
-
-    #tema-principal {
+    .panel-head h3 {
       margin: 0;
       font-size: 14px;
       color: #0284c7;
-      line-height: 1.25;
     }
 
-    #btn-cerrar-panel {
+    .panel-head small {
+      color: #64748b;
+      font-size: 11px;
+    }
+
+    #btn-cerrar {
       background: #f1f5f9;
-      color: #334155;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       padding: 5px 10px;
@@ -172,178 +154,120 @@
       cursor: pointer;
     }
 
-    #video-preview-wrap {
+    #caja-video {
       display: none;
-      width: 100%;
+      background: #0f172a;
       border-radius: 10px;
       overflow: hidden;
-      background: #0f172a;
     }
 
-    #video-preview {
+    #video-player {
       width: 100%;
-      max-height: 180px;
+      max-height: 175px;
       display: block;
-      object-fit: contain;
     }
 
-    #contenido-seccion {
+    #cuerpo-texto {
       overflow-y: auto;
-      max-height: 30vh;
+      max-height: 28vh;
       border-top: 1px solid #e2e8f0;
       border-bottom: 1px solid #e2e8f0;
-      padding: 10px 4px;
+      padding: 8px 2px;
     }
 
-    #seccion-titulo {
-      margin: 0 0 8px 0;
+    #cuerpo-texto h4 {
+      margin: 0 0 6px 0;
       font-size: 14px;
-      color: #0f172a;
     }
 
-    #seccion-texto p {
-      margin: 0 0 10px 0;
+    #cuerpo-texto p {
+      margin: 0 0 8px 0;
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.48;
       color: #334155;
     }
 
-    .btn-grupo {
+    .acciones-panel {
       display: flex;
       gap: 8px;
     }
 
-    .btn {
+    .btn-accion {
       flex: 1;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-weight: bold;
-      font-size: 12px;
-      cursor: pointer;
+      padding: 9px;
       border: none;
-    }
-
-    .btn-video {
-      background: #0284c7;
-      color: #ffffff;
-    }
-
-    .btn-voz {
-      background: #16a34a;
-      color: #ffffff;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
 
-  <button id="btn-texto">Leer / Temas</button>
-  <div class="top-chip" id="chip-titulo">TEMA II · IHC e Interfaces Emergentes</div>
-  <button id="btn-centrar" title="Centrar escena">⌖</button>
+  <div class="top-bar">
+    <button class="btn-top btn-primario" id="btn-abrir-panel">Temas / Texto</button>
+    <div class="chip-centro" id="titulo-seccion">1. Desempeño Humano</div>
+    <button class="btn-top" id="btn-reset">Centrar</button>
+  </div>
 
-  <div id="info-panel">
-    <div class="panel-header">
+  <div id="panel-texto">
+    <div class="panel-head">
       <div>
-        <div class="autor-tag">Alexis Gabriel De la Cruz Perez (16-EISN-1-171)</div>
-        <h3 id="tema-principal">TEMA II: Aspectos Psicológicos de la IHC e Interfaces Emergentes</h3>
+        <small>Alexis Gabriel De la Cruz Perez (16-EISN-1-171)</small>
+        <h3>TEMA II: Aspectos Psicológicos de la IHC e Interfaces Emergentes</h3>
       </div>
-      <button id="btn-cerrar-panel">Cerrar</button>
+      <button id="btn-cerrar">Cerrar</button>
     </div>
 
-    <div id="video-preview-wrap">
-      <video id="video-preview" src="./video.mp4" controls playsinline preload="metadata"></video>
+    <div id="caja-video">
+      <video id="video-player" src="./video.mp4" controls playsinline preload="metadata"></video>
     </div>
 
-    <div id="contenido-seccion">
-      <h4 id="seccion-titulo"></h4>
-      <div id="seccion-texto"></div>
+    <div id="cuerpo-texto">
+      <h4 id="subtitulo-tema"></h4>
+      <div id="parrafos-tema"></div>
     </div>
 
-    <div class="btn-grupo">
-      <button id="btn-toggle-video" class="btn btn-video">Ver / Audio Video</button>
-      <button id="btn-voz" class="btn btn-voz">Leer Sección</button>
+    <div class="acciones-panel">
+      <button class="btn-accion" style="background:#0284c7;color:#fff;" id="btn-ver-video">Ver Video</button>
+      <button class="btn-accion" style="background:#16a34a;color:#fff;" id="btn-leer-voz">Leer Sección</button>
     </div>
   </div>
 
   <div id="barra-inferior">
-    <button class="nav-flecha" id="btn-prev" aria-label="Anterior">←</button>
-    <span id="contador-paso">1 of 7</span>
-    <button class="nav-flecha" id="btn-next" aria-label="Siguiente">→</button>
+    <button class="flecha" id="btn-ant">←</button>
+    <span id="indicador-num">1 of 7</span>
+    <button class="flecha" id="btn-sig">→</button>
   </div>
 
   <a-scene
-    id="escena"
     background="color: #f1f5f9"
-    renderer="colorManagement: true, physicallyCorrectLights"
     vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false"
   >
-    <a-assets>
-      <video
-        id="video-ar"
-        src="./video.mp4"
-        preload="auto"
-        autoplay
-        loop
-        muted
-        playsinline
-        webkit-playsinline
-        crossorigin="anonymous"
-      ></video>
-    </a-assets>
+    <a-light type="ambient" intensity="1.2"></a-light>
 
-    <a-light type="ambient" intensity="1.15"></a-light>
-    <a-light type="directional" position="2 4 3" intensity="0.7"></a-light>
-
-    <!-- Grupo principal de láminas 3D flotantes (estilo visor espacial) -->
-    <a-entity id="grupo-laminas" position="0 0.05 -3.4" rotation="0 0 0" scale="1 1 1">
-      <!-- Lámina izquierda: infografía / resumen -->
-      <a-plane
-        id="lamina-izq"
-        position="-1.15 0.12 0"
-        rotation="0 10 0"
-        width="1.25"
-        height="1.65"
-        color="#ffffff"
-        material="shader: flat; side: double"
-      >
-        <a-plane position="0 0.62 0.01" width="1.12" height="0.28" color="#e0f2fe" material="shader: flat"></a-plane>
-        <a-plane position="-0.32 0.14 0.01" width="0.46" height="0.52" color="#f0f9ff" material="shader: flat"></a-plane>
-        <a-plane position="0.32 0.14 0.01" width="0.46" height="0.52" color="#eff6ff" material="shader: flat"></a-plane>
-        <a-plane position="0 -0.42 0.01" width="1.1" height="0.44" color="#f8fafc" material="shader: flat"></a-plane>
+    <a-entity id="escena-movil" position="0 0 -3.5" rotation="0 0 0" scale="1 1 1">
+      <!-- Lámina izquierda -->
+      <a-plane position="-1.15 0.1 0" rotation="0 12 0" width="1.2" height="1.6" color="#ffffff" material="shader: flat; side: double">
+        <a-plane position="0 0.58 0.01" width="1.04" height="0.24" color="#dbeafe" material="shader: flat"></a-plane>
+        <a-plane position="-0.28 0.12 0.01" width="0.44" height="0.48" color="#eff6ff" material="shader: flat"></a-plane>
+        <a-plane position="0.28 0.12 0.01" width="0.44" height="0.48" color="#f0f9ff" material="shader: flat"></a-plane>
+        <a-plane position="0 -0.42 0.01" width="1.04" height="0.42" color="#f8fafc" material="shader: flat"></a-plane>
       </a-plane>
 
-      <!-- Lámina central: hoja de contenido activa -->
-      <a-plane
-        id="lamina-centro"
-        position="0.05 -0.05 0.08"
-        rotation="0 0 0"
-        width="1.2"
-        height="1.65"
-        color="#ffffff"
-        material="shader: flat; side: double"
-      >
-        <a-plane position="0 0.56 0.01" width="0.96" height="0.06" color="#cbd5e1" material="shader: flat"></a-plane>
-        <a-plane position="-0.12 0.42 0.01" width="0.72" height="0.05" color="#e2e8f0" material="shader: flat"></a-plane>
-        <a-plane position="0 0.15 0.01" width="0.96" height="0.34" color="#f8fafc" material="shader: flat"></a-plane>
-        <a-plane position="0 -0.35 0.01" width="0.96" height="0.42" color="#f8fafc" material="shader: flat"></a-plane>
+      <!-- Lámina central -->
+      <a-plane position="0.05 -0.05 0.08" width="1.15" height="1.6" color="#ffffff" material="shader: flat; side: double">
+        <a-plane position="0 0.52 0.01" width="0.92" height="0.06" color="#cbd5e1" material="shader: flat"></a-plane>
+        <a-plane position="-0.1 0.38 0.01" width="0.72" height="0.05" color="#e2e8f0" material="shader: flat"></a-plane>
+        <a-plane position="0 0.12 0.01" width="0.92" height="0.32" color="#f8fafc" material="shader: flat"></a-plane>
+        <a-plane position="0 -0.35 0.01" width="0.92" height="0.4" color="#f8fafc" material="shader: flat"></a-plane>
       </a-plane>
 
-      <!-- Tarjeta derecha oscura: reproductor de video flotante -->
-      <a-plane
-        id="lamina-video"
-        position="1.38 -0.18 -0.05"
-        rotation="0 -18 0"
-        width="1.35"
-        height="0.82"
-        color="#0f172a"
-        material="shader: flat; side: double"
-      >
-        <a-video
-          id="pantalla-3d"
-          src="#video-ar"
-          position="0 0 0.015"
-          width="1.22"
-          height="0.68"
-        ></a-video>
+      <!-- Tarjeta derecha -->
+      <a-plane position="1.32 -0.18 -0.05" rotation="0 -16 0" width="1.28" height="0.82" color="#1e293b" material="shader: flat; side: double">
+        <a-plane position="0 0 0.015" width="1.14" height="0.66" color="#0f172a" material="shader: flat"></a-plane>
       </a-plane>
     </a-entity>
 
@@ -351,146 +275,129 @@
   </a-scene>
 
   <script>
-    const secciones = [
+    const temas = [
       {
-        chip: "1. Desempeño Humano",
         titulo: "1. Desempeño Humano",
         parrafos: [
-          "El análisis del desempeño humano en la Interacción Humano-Computadora busca comprender cómo las personas perciben, procesan y responden frente a un sistema interactivo en términos de velocidad, precisión, consistencia y resistencia al error. El Model Human Processor (MHP) divide el funcionamiento humano en los subsistemas perceptual, cognitivo y motor.",
-          "A ello se suman modelos predictivos como GOMS y la Ley de Hick-Hyman, que muestran cómo el tiempo de elección crece de forma logarítmica con el número de opciones disponibles y por qué saturar la interfaz con demasiadas opciones reduce la fluidez."
+          "Analiza cómo las personas perciben, procesan y responden ante un sistema interactivo en velocidad, precisión y resistencia al error mediante el Model Human Processor (MHP: perceptual, cognitivo y motor).",
+          "Incluye modelos predictivos como GOMS y la Ley de Hick-Hyman, donde el tiempo de elección crece logarítmicamente al aumentar las opciones."
         ]
       },
       {
-        chip: "2. Percepción",
         titulo: "2. Percepción",
         parrafos: [
-          "La percepción en IHC es un proceso activo de organización e interpretación guiado por principios como los de la Gestalt (proximidad, similitud, continuidad, cierre y figura-fondo).",
-          "También intervienen la visión foveal y periférica, la ceguera al cambio y la diferencia entre affordances y significantes claros en los controles."
+          "Proceso activo de organización visual mediante leyes de la Gestalt (proximidad, similitud, continuidad, cierre y figura-fondo).",
+          "Considera visión foveal y periférica, ceguera al cambio y la diferencia entre affordances y significantes."
         ]
       },
       {
-        chip: "3. Cognición y Memoria",
         titulo: "3. Cognición y Memoria",
         parrafos: [
-          "La interacción eficaz se apoya en la memoria sensorial, la memoria de trabajo y la memoria a largo plazo, priorizando el reconocimiento sobre el recuerdo y reduciendo la carga cognitiva extrínseca.",
-          "El uso de metáforas coherentes, agrupación en bloques (chunking) y revelación progresiva ayuda a construir modelos mentales claros."
+          "Involucra memoria sensorial, memoria de trabajo y memoria a largo plazo, favoreciendo el reconocimiento sobre el recuerdo.",
+          "Reduce la carga cognitiva extrínseca con chunking, metáforas claras y revelación progresiva."
         ]
       },
       {
-        chip: "4. Habilidades Motoras",
         titulo: "4. Habilidades Motoras",
         parrafos: [
-          "En la ejecución física, la Ley de Fitts modela la relación entre distancia y tamaño del objetivo al apuntar, mientras que las pantallas táctiles exigen áreas de toque amplias y buen espaciado.",
-          "En recorridos guiados estrechos, la Ley de Steering advierte que la dificultad crece al alargarse o estrecharse el canal."
+          "La Ley de Fitts relaciona distancia y tamaño del objetivo al apuntar; en pantallas táctiles importa el tamaño del dedo y el espaciado.",
+          "En recorridos estrechos, la Ley de Steering indica mayor dificultad al alargar o estrechar el canal."
         ]
       },
       {
-        chip: "5. Voz y Palabras",
-        titulo: "5. Computación con Palabras, Reconocimiento y Síntesis de Voz",
+        titulo: "5. Voz y Palabras",
         parrafos: [
-          "La computación con palabras (Lotfi Zadeh), el reconocimiento automático del habla (ASR) y la síntesis de voz (TTS) acercan la interacción al lenguaje natural.",
-          "Requieren manejar ruido ambiental, descubribilidad de comandos y una entonación fluida."
+          "Computación con palabras (Lotfi Zadeh), reconocimiento de voz (ASR) y síntesis de voz (TTS) acercan la interfaz al lenguaje natural.",
+          "Requieren manejar ruido, descubribilidad de comandos y naturalidad en la entonación."
         ]
       },
       {
-        chip: "6. Interfaces Mente-Computadora",
         titulo: "6. Interfaces Mente-Computadora",
         parrafos: [
-          "Las BCI conectan la actividad del sistema nervioso central con dispositivos externos mediante captura, filtrado, decodificación y retroalimentación en tiempo real.",
-          "Se clasifican en no invasivas (EEG, fNIRS), semi-invasivas e invasivas, con importantes consideraciones éticas y de privacidad."
+          "Las BCI conectan la actividad cerebral con dispositivos externos mediante captura, filtrado, decodificación y retroalimentación.",
+          "Se dividen en no invasivas (EEG, fNIRS), semi-invasivas e invasivas, con retos éticos y de privacidad."
         ]
       },
       {
-        chip: "7. Interfaces Emergentes",
-        titulo: "7. Nuevos Tipos de Interfaces Emergentes",
+        titulo: "7. Interfaces Emergentes",
         parrafos: [
-          "Las interfaces emergentes abarcan computación espacial y XR, interfaces tangibles, hápticas, multimodales, vestibles y agentes asistidos por IA.",
-          "Su diseño exige cuidar el confort visual, la previsibilidad y el control del usuario."
+          "Incluyen computación espacial y XR, interfaces tangibles, hápticas, multimodales, vestibles y agentes con IA.",
+          "Priorizan confort visual, previsibilidad y control del usuario."
         ]
       }
     ];
 
-    const grupo = document.querySelector("#grupo-laminas");
-    const chipTitulo = document.querySelector("#chip-titulo");
-    const contadorPaso = document.querySelector("#contador-paso");
-    const btnPrev = document.querySelector("#btn-prev");
-    const btnNext = document.querySelector("#btn-next");
-    const btnCentrar = document.querySelector("#btn-centrar");
-    const btnTexto = document.querySelector("#btn-texto");
-    const infoPanel = document.querySelector("#info-panel");
-    const btnCerrarPanel = document.querySelector("#btn-cerrar-panel");
-    const btnToggleVideo = document.querySelector("#btn-toggle-video");
-    const videoPreviewWrap = document.querySelector("#video-preview-wrap");
-    const videoPreview = document.querySelector("#video-preview");
-    const btnVoz = document.querySelector("#btn-voz");
-    const seccionTitulo = document.querySelector("#seccion-titulo");
-    const seccionTexto = document.querySelector("#seccion-texto");
+    const escenaMovil = document.querySelector("#escena-movil");
+    const tituloSeccion = document.querySelector("#titulo-seccion");
+    const indicadorNum = document.querySelector("#indicador-num");
+    const subtituloTema = document.querySelector("#subtitulo-tema");
+    const parrafosTema = document.querySelector("#parrafos-tema");
+    const panelTexto = document.querySelector("#panel-texto");
+    const cajaVideo = document.querySelector("#caja-video");
+    const videoPlayer = document.querySelector("#video-player");
+    const btnLeerVoz = document.querySelector("#btn-leer-voz");
 
-    let indice = 0;
-    let modoArrastre = null;
-    let xAnterior = 0;
-    let yAnterior = 0;
-    let distInicial = null;
+    let idx = 0;
+    let arrastrando = false;
+    let modoGesto = null;
+    let lastX = 0;
+    let lastY = 0;
+    let pinchDist = null;
 
     function detenerVoz() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      btnVoz.textContent = "Leer Sección";
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      btnLeerVoz.textContent = "Leer Sección";
     }
 
-    function actualizarSeccion(nuevoIndice) {
-      indice = (nuevoIndice + secciones.length) % secciones.length;
+    function mostrarTema(n) {
+      idx = (n + temas.length) % temas.length;
       detenerVoz();
-      const sec = secciones[indice];
-      chipTitulo.textContent = sec.chip;
-      contadorPaso.textContent = `${indice + 1} of ${secciones.length}`;
-      seccionTitulo.textContent = sec.titulo;
-      seccionTexto.innerHTML = sec.parrafos.map((p) => `<p>${p}</p>`).join("");
-      document.querySelector("#contenido-seccion").scrollTop = 0;
+      const t = temas[idx];
+      tituloSeccion.textContent = t.titulo;
+      indicadorNum.textContent = `${idx + 1} of ${temas.length}`;
+      subtituloTema.textContent = t.titulo;
+      parrafosTema.innerHTML = t.parrafos.map((p) => `<p>${p}</p>`).join("");
     }
 
-    btnPrev.addEventListener("click", () => actualizarSeccion(indice - 1));
-    btnNext.addEventListener("click", () => actualizarSeccion(indice + 1));
+    document.querySelector("#btn-ant").addEventListener("click", () => mostrarTema(idx - 1));
+    document.querySelector("#btn-sig").addEventListener("click", () => mostrarTema(idx + 1));
 
-    function centrarEscena() {
-      grupo.setAttribute("position", { x: 0, y: 0.05, z: -3.4 });
-      grupo.setAttribute("rotation", { x: 0, y: 0, z: 0 });
-      grupo.setAttribute("scale", { x: 1, y: 1, z: 1 });
-    }
+    document.querySelector("#btn-reset").addEventListener("click", () => {
+      escenaMovil.setAttribute("position", { x: 0, y: 0, z: -3.5 });
+      escenaMovil.setAttribute("rotation", { x: 0, y: 0, z: 0 });
+      escenaMovil.setAttribute("scale", { x: 1, y: 1, z: 1 });
+    });
 
-    btnCentrar.addEventListener("click", centrarEscena);
-    actualizarSeccion(0);
+    mostrarTema(0);
 
-    // PC: clic izquierdo arrastra/gira el conjunto, clic derecho mueve, rueda acerca/aleja
+    // PC: clic izquierdo mueve/gira, clic derecho traslada, rueda hace zoom
     window.addEventListener("mousedown", (e) => {
-      if (e.target.closest("#info-panel") || e.target.closest("#barra-inferior") || e.target.closest("button")) return;
-      modoArrastre = e.button === 2 ? "mover" : "rotar";
-      xAnterior = e.clientX;
-      yAnterior = e.clientY;
+      if (e.target.closest("button") || e.target.closest("#panel-texto") || e.target.closest("#barra-inferior")) return;
+      arrastrando = true;
+      modoGesto = e.button === 2 ? "mover" : "rotar";
+      lastX = e.clientX;
+      lastY = e.clientY;
     });
 
-    window.addEventListener("contextmenu", (e) => {
-      if (e.target.closest("a-scene")) e.preventDefault();
-    });
+    window.addEventListener("contextmenu", (e) => e.preventDefault());
 
     window.addEventListener("mousemove", (e) => {
-      if (!modoArrastre) return;
-      const dx = e.clientX - xAnterior;
-      const dy = e.clientY - yAnterior;
-      xAnterior = e.clientX;
-      yAnterior = e.clientY;
+      if (!arrastrando) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
 
-      if (modoArrastre === "rotar") {
-        const r = grupo.getAttribute("rotation");
-        grupo.setAttribute("rotation", {
-          x: Math.max(-35, Math.min(35, r.x + dy * 0.25)),
-          y: Math.max(-55, Math.min(55, r.y + dx * 0.3)),
+      if (modoGesto === "rotar") {
+        const r = escenaMovil.getAttribute("rotation");
+        escenaMovil.setAttribute("rotation", {
+          x: Math.max(-40, Math.min(40, r.x + dy * 0.3)),
+          y: Math.max(-65, Math.min(65, r.y + dx * 0.35)),
           z: r.z
         });
-      } else if (modoArrastre === "mover") {
-        const p = grupo.getAttribute("position");
-        grupo.setAttribute("position", {
+      } else if (modoGesto === "mover") {
+        const p = escenaMovil.getAttribute("position");
+        escenaMovil.setAttribute("position", {
           x: p.x + dx * 0.004,
           y: p.y - dy * 0.004,
           z: p.z
@@ -499,103 +406,98 @@
     });
 
     window.addEventListener("mouseup", () => {
-      modoArrastre = null;
+      arrastrando = false;
+      modoGesto = null;
     });
 
     window.addEventListener("wheel", (e) => {
-      if (e.target.closest("#info-panel")) return;
-      const p = grupo.getAttribute("position");
-      const nuevoZ = Math.min(-1.5, Math.max(-6.5, p.z - e.deltaY * 0.002));
-      grupo.setAttribute("position", { x: p.x, y: p.y, z: nuevoZ });
+      if (e.target.closest("#panel-texto")) return;
+      const p = escenaMovil.getAttribute("position");
+      const zNuevo = Math.min(-1.5, Math.max(-7, p.z - e.deltaY * 0.002));
+      escenaMovil.setAttribute("position", { x: p.x, y: p.y, z: zNuevo });
     }, { passive: true });
 
-    // Celular: 1 dedo rota/mueve, 2 dedos acercan/alejan
-    function distanciaDedos(t1, t2) {
+    // Celular: 1 dedo rota/mueve, 2 dedos zoom
+    function distDedos(t1, t2) {
       return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
     }
 
     window.addEventListener("touchstart", (e) => {
-      if (e.target.closest("#info-panel") || e.target.closest("#barra-inferior") || e.target.closest("button")) return;
+      if (e.target.closest("button") || e.target.closest("#panel-texto") || e.target.closest("#barra-inferior")) return;
       if (e.touches.length === 1) {
-        modoArrastre = "rotar";
-        xAnterior = e.touches[0].clientX;
-        yAnterior = e.touches[0].clientY;
+        arrastrando = true;
+        modoGesto = "rotar";
+        lastX = e.touches[0].clientX;
+        lastY = e.touches[0].clientY;
       } else if (e.touches.length === 2) {
-        modoArrastre = "zoom";
-        distInicial = distanciaDedos(e.touches[0], e.touches[1]);
+        arrastrando = true;
+        modoGesto = "zoom";
+        pinchDist = distDedos(e.touches[0], e.touches[1]);
       }
     }, { passive: true });
 
     window.addEventListener("touchmove", (e) => {
-      if (!modoArrastre || e.target.closest("#info-panel")) return;
+      if (!arrastrando || e.target.closest("#panel-texto")) return;
+      if (e.touches.length === 1 && modoGesto === "rotar") {
+        const dx = e.touches[0].clientX - lastX;
+        const dy = e.touches[0].clientY - lastY;
+        lastX = e.touches[0].clientX;
+        lastY = e.touches[0].clientY;
 
-      if (e.touches.length === 1 && modoArrastre === "rotar") {
-        const dx = e.touches[0].clientX - xAnterior;
-        const dy = e.touches[0].clientY - yAnterior;
-        xAnterior = e.touches[0].clientX;
-        yAnterior = e.touches[0].clientY;
-
-        const r = grupo.getAttribute("rotation");
-        grupo.setAttribute("rotation", {
-          x: Math.max(-35, Math.min(35, r.x + dy * 0.28)),
-          y: Math.max(-55, Math.min(55, r.y + dx * 0.35)),
+        const r = escenaMovil.getAttribute("rotation");
+        escenaMovil.setAttribute("rotation", {
+          x: Math.max(-40, Math.min(40, r.x + dy * 0.3)),
+          y: Math.max(-65, Math.min(65, r.y + dx * 0.35)),
           z: r.z
         });
-      } else if (e.touches.length === 2 && distInicial !== null) {
-        const actualDist = distanciaDedos(e.touches[0], e.touches[1]);
-        const delta = actualDist - distInicial;
-        distInicial = actualDist;
-
-        const p = grupo.getAttribute("position");
-        const nuevoZ = Math.min(-1.5, Math.max(-6.5, p.z + delta * 0.008));
-        grupo.setAttribute("position", { x: p.x, y: p.y, z: nuevoZ });
+      } else if (e.touches.length === 2 && pinchDist !== null) {
+        const actual = distDedos(e.touches[0], e.touches[1]);
+        const delta = actual - pinchDist;
+        pinchDist = actual;
+        const p = escenaMovil.getAttribute("position");
+        const zNuevo = Math.min(-1.5, Math.max(-7, p.z + delta * 0.008));
+        escenaMovil.setAttribute("position", { x: p.x, y: p.y, z: zNuevo });
       }
     }, { passive: true });
 
     window.addEventListener("touchend", () => {
-      modoArrastre = null;
-      distInicial = null;
+      arrastrando = false;
+      modoGesto = null;
+      pinchDist = null;
     });
 
-    btnTexto.addEventListener("click", () => {
-      const estaAbierto = infoPanel.style.display === "flex";
-      infoPanel.style.display = estaAbierto ? "none" : "flex";
-      if (estaAbierto) detenerVoz();
+    document.querySelector("#btn-abrir-panel").addEventListener("click", () => {
+      panelTexto.style.display = panelTexto.style.display === "flex" ? "none" : "flex";
     });
 
-    btnCerrarPanel.addEventListener("click", () => {
-      infoPanel.style.display = "none";
+    document.querySelector("#btn-cerrar").addEventListener("click", () => {
+      panelTexto.style.display = "none";
       detenerVoz();
     });
 
-    btnToggleVideo.addEventListener("click", () => {
-      const visible = videoPreviewWrap.style.display === "block";
+    document.querySelector("#btn-ver-video").addEventListener("click", () => {
+      const visible = cajaVideo.style.display === "block";
       if (!visible) {
-        videoPreviewWrap.style.display = "block";
-        videoPreview.muted = false;
-        videoPreview.play().catch(() => {});
-        btnToggleVideo.textContent = "Ocultar Video";
+        cajaVideo.style.display = "block";
+        videoPlayer.play().catch(() => {});
       } else {
-        videoPreview.pause();
-        videoPreviewWrap.style.display = "none";
-        btnToggleVideo.textContent = "Ver / Audio Video";
+        videoPlayer.pause();
+        cajaVideo.style.display = "none";
       }
     });
 
-    btnVoz.addEventListener("click", () => {
+    btnLeerVoz.addEventListener("click", () => {
       if (!("speechSynthesis" in window)) return;
       if (window.speechSynthesis.speaking) {
         detenerVoz();
         return;
       }
-      const sec = secciones[indice];
-      const enunciado = new SpeechSynthesisUtterance(`${sec.titulo}. ${sec.parrafos.join(" ")}`);
-      enunciado.lang = "es-ES";
-      enunciado.onend = () => {
-        btnVoz.textContent = "Leer Sección";
-      };
-      btnVoz.textContent = "Detener Lectura";
-      window.speechSynthesis.speak(enunciado);
+      const t = temas[idx];
+      const msg = new SpeechSynthesisUtterance(`${t.titulo}. ${t.parrafos.join(" ")}`);
+      msg.lang = "es-ES";
+      msg.onend = () => { btnLeerVoz.textContent = "Leer Sección"; };
+      btnLeerVoz.textContent = "Detener";
+      window.speechSynthesis.speak(msg);
     });
   </script>
 </body>
