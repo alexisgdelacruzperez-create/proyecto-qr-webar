@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TEMA II: Aspectos Psicológicos de la IHC e Interfaces Emergentes</title>
+  <title>TEMA II: Objetos RD Interactivos</title>
 
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
   <style>
     * {
@@ -19,6 +18,88 @@
       font-family: Arial, Helvetica, sans-serif;
       background: #0f172a;
       color: #f8fafc;
+    }
+
+    #top-bar {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .pill {
+      pointer-events: auto;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #334155;
+      color: #f8fafc;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: bold;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .pill-btn {
+      pointer-events: auto;
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    #controles-objeto {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 240px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    #controles-objeto .titulo-ctrl {
+      font-size: 11px;
+      color: #7dd3fc;
+      font-weight: bold;
+    }
+
+    .grid-ctrl {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .ctrl-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 6px;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:hover {
+      background: #334155;
     }
 
     #btn-reabrir {
@@ -40,21 +121,20 @@
     #info-panel {
       position: fixed;
       bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
+      right: 14px;
       width: 94%;
-      max-width: 540px;
-      max-height: 78vh;
+      max-width: 480px;
+      max-height: 76vh;
       background: rgba(15, 23, 42, 0.96);
       color: #f8fafc;
       padding: 14px;
       border-radius: 16px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
-      z-index: 15;
+      z-index: 25;
       display: none;
       flex-direction: column;
       gap: 10px;
-      backdrop-filter: blur(6px);
+      border: 1px solid #334155;
     }
 
     .panel-header {
@@ -72,7 +152,7 @@
 
     #tema-principal {
       margin: 0;
-      font-size: 15px;
+      font-size: 14px;
       color: #38bdf8;
       line-height: 1.25;
     }
@@ -99,7 +179,7 @@
 
     #video-preview {
       width: 100%;
-      max-height: 200px;
+      max-height: 180px;
       display: block;
       object-fit: contain;
     }
@@ -109,7 +189,6 @@
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 4px;
-      scrollbar-width: thin;
     }
 
     .tab-btn {
@@ -121,7 +200,6 @@
       font-size: 12px;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .tab-btn.activa {
@@ -134,7 +212,7 @@
     #contenido-seccion {
       overflow-y: auto;
       padding-right: 4px;
-      max-height: 28vh;
+      max-height: 26vh;
       border-top: 1px solid rgba(148, 163, 184, 0.2);
       border-bottom: 1px solid rgba(148, 163, 184, 0.2);
       padding-top: 8px;
@@ -143,7 +221,7 @@
 
     #seccion-titulo {
       margin: 0 0 8px 0;
-      font-size: 15px;
+      font-size: 14px;
       color: #7dd3fc;
     }
 
@@ -152,11 +230,6 @@
       font-size: 13px;
       line-height: 1.48;
       color: #e2e8f0;
-      text-align: left;
-    }
-
-    #seccion-texto p:last-child {
-      margin-bottom: 0;
     }
 
     .btn-grupo {
@@ -190,7 +263,27 @@
 </head>
 <body>
 
-  <button id="btn-reabrir">Abrir Contenido</button>
+  <div id="top-bar">
+    <div class="pill" id="estado-objeto">Objeto seleccionado: Pantalla Video</div>
+    <button class="pill-btn" id="btn-play-3d">Reproducir / Pausar Video 3D</button>
+  </div>
+
+  <div id="controles-objeto">
+    <div class="titulo-ctrl">Arrastra o mueve el objeto RD:</div>
+    <div class="grid-ctrl">
+      <button class="ctrl-btn" data-mover="arriba">↑ Subir</button>
+      <button class="ctrl-btn" data-mover="atras">Alejar</button>
+      <button class="ctrl-btn" data-mover="abajo">↓ Bajar</button>
+      <button class="ctrl-btn" data-mover="izq">← Izq</button>
+      <button class="ctrl-btn" data-mover="adelante">Acercar</button>
+      <button class="ctrl-btn" data-mover="der">→ Der</button>
+      <button class="ctrl-btn" data-mover="rotar">Rotar</button>
+      <button class="ctrl-btn" data-mover="escala+">Ampliar</button>
+      <button class="ctrl-btn" data-mover="reset">Reset</button>
+    </div>
+  </div>
+
+  <button id="btn-reabrir">Abrir Panel del Tema</button>
 
   <div id="info-panel">
     <div class="panel-header">
@@ -219,11 +312,9 @@
   </div>
 
   <a-scene
-    mindar-image="imageTargetSrc: ./targets.mind;"
-    color-space="sRGB"
+    background="color: #0b1120"
     renderer="colorManagement: true, physicallyCorrectLights"
     vr-mode-ui="enabled: false"
-    device-orientation-permission-ui="enabled: false"
   >
     <a-assets>
       <video
@@ -238,17 +329,48 @@
       ></video>
     </a-assets>
 
-    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+    <a-light type="ambient" intensity="0.85"></a-light>
+    <a-light type="directional" position="2 4 3" intensity="1.1"></a-light>
 
-    <a-entity id="objetivo-ar" mindar-image-target="targetIndex: 0">
-      <a-video
-        src="#video-ar"
-        position="0 0 0"
-        width="1"
-        height="0.5625"
-        rotation="0 0 0"
-      ></a-video>
-    </a-entity>
+    <!-- Rejilla de referencia en el espacio RD -->
+    <a-grid-helper position="0 -1.3 -3" scale="1 1 1"></a-grid-helper>
+
+    <!-- Objeto 1: Pantalla con video.mp4 -->
+    <a-video
+      id="obj-video"
+      class="movible"
+      data-nombre="Pantalla Video"
+      src="#video-ar"
+      position="0 0.2 -2.6"
+      width="2.2"
+      height="1.24"
+    ></a-video>
+
+    <!-- Objeto 2: Cubo interactivo -->
+    <a-box
+      id="obj-cubo"
+      class="movible"
+      data-nombre="Cubo RD"
+      position="-1.55 -0.35 -2.5"
+      depth="0.65"
+      height="0.65"
+      width="0.65"
+      color="#38bdf8"
+    ></a-box>
+
+    <!-- Objeto 3: Octaedro / Cono interactivo -->
+    <a-octahedron
+      id="obj-octa"
+      class="movible"
+      data-nombre="Octaedro RD"
+      position="1.55 -0.35 -2.5"
+      radius="0.45"
+      color="#22c55e"
+    ></a-octahedron>
+
+    <a-camera position="0 0 0" look-controls="enabled: false">
+      <a-cursor raycaster="objects: .movible" fuse="false"></a-cursor>
+    </a-camera>
   </a-scene>
 
   <script>
@@ -257,61 +379,62 @@
         tab: "1. Desempeño",
         titulo: "1. Desempeño Humano",
         parrafos: [
-          "El análisis del desempeño humano en la Interacción Humano-Computadora busca comprender cómo las personas perciben, procesan y responden frente a un sistema interactivo en términos de velocidad, precisión, consistencia y resistencia al error. Para abordar este fenómeno de manera rigurosa, la psicología cognitiva y la ingeniería de factores humanos desarrollaron el Model Human Processor (MHP), un marco conceptual que divide el funcionamiento humano en tres subsistemas interconectados perceptual, cognitivo y motor, cada uno caracterizado por su capacidad de almacenamiento, tiempo de decaimiento y tiempo de ciclo. En la práctica, este modelo permite anticipar cuellos de botella temporales cuando una tarea exige encadenar múltiples etapas de observación, deliberación y ejecución física, mostrando que el tiempo total de respuesta no depende únicamente de la rapidez del hardware o de la red, sino de la sincronización entre los ritmos biológicos del usuario y la retroalimentación del sistema. Cuando la latencia de la interfaz supera ciertos umbrales críticos, como la barrera de los cien milisegundos para la sensación de respuesta inmediata o el segundo completo para mantener un flujo mental ininterrumpido, el usuario percibe fricción, duda sobre si su acción fue registrada y reajusta su conducta de forma menos fluida.",
-          "A esta arquitectura temporal se suman modelos predictivos clásicos que cuantifican la eficiencia humana en escenarios de uso específico, entre los que destacan el modelo GOMS centrado en metas, operadores, métodos y reglas de selección y la Ley de Hick-Hyman. Mientras GOMS descompone tareas rutinarias o dominadas por usuarios experimentados en secuencias estructuradas de acciones elementales para estimar tiempos de ejecución y comparar diseños alternativos, la Ley de Hick-Hyman describe cómo el tiempo de elección crece de manera logarítmica a medida que aumenta el número de opciones equiprobables disponibles. Comprender estas relaciones evita caer en el error de suponer que añadir más botones, accesos directos o menús visibles en una misma pantalla acelera siempre el trabajo; por el contrario, una abundancia excesiva de alternativas eleva el costo inicial de selección, multiplica las dudas en momentos de prisa y expone a los usuarios a equivocaciones que invalidan cualquier ganancia teórica de velocidad."
+          "El análisis del desempeño humano en la Interacción Humano-Computadora busca comprender cómo las personas perciben, procesan y responden frente a un sistema interactivo en términos de velocidad, precisión, consistencia y resistencia al error. Para abordar este fenómeno de manera rigurosa, la psicología cognitiva y la ingeniería de factores humanos desarrollaron el Model Human Processor (MHP), un marco conceptual que divide el funcionamiento humano en tres subsistemas interconectados perceptual, cognitivo y motor, cada uno caracterizado por su capacidad de almacenamiento, tiempo de decaimiento y tiempo de ciclo.",
+          "A esta arquitectura temporal se suman modelos predictivos clásicos que cuantifican la eficiencia humana en escenarios de uso específico, entre los que destacan el modelo GOMS centrado en metas, operadores, métodos y reglas de selección y la Ley de Hick-Hyman. Mientras GOMS descompone tareas rutinarias o dominadas por usuarios experimentados en secuencias estructuradas de acciones elementales, la Ley de Hick-Hyman describe cómo el tiempo de elección crece de manera logarítmica a medida que aumenta el número de opciones equiprobables disponibles."
         ]
       },
       {
         tab: "2. Percepción",
         titulo: "2. Percepción",
         parrafos: [
-          "La percepción en la Interacción Humano-Computadora no consiste en una simple captura pasiva de luz, sonido o presión, sino en un proceso activo de organización e interpretación mediante el cual el cerebro construye significado a partir de señales sensoriales incompletas o ambiguas. En el ámbito visual, que concentra gran parte del diseño de interfaces gráficas, el cerebro organiza los estímulos de forma inmediata aplicando principios como los de la psicología de la Gestalt, agrupando elementos por proximidad espacial, similitud de forma o color, continuidad de líneas, cierre de contornos y separación entre figura y fondo. Cuando un diseño respeta estas leyes perceptivas, el usuario identifica jerarquías, formularios relacionados, zonas de navegación y elementos interactivos casi sin esfuerzo consciente; en cambio, cuando se mezclan alineaciones arbitrarias, contrastes deficientes o agrupaciones ambiguas, el sistema visual debe invertir energía adicional para descifrar qué pertenece a qué, aumentando la probabilidad de malinterpretaciones y errores operativos.",
-          "Asimismo, la fisiología del ojo y la dinámica de la atención imponen condiciones estrictas sobre cómo debe distribuirse la información en pantalla. La visión foveal proporciona alta agudeza visual y discriminación fina del color, pero abarca un ángulo muy reducido, mientras que la visión periférica cubre un campo mucho más amplio y resulta especialmente sensible al movimiento y a los cambios bruscos de luminancia, aunque es deficiente para leer detalles o distinguir colores sutiles. A ello se suman fenómenos como la ceguera al cambio, que impide notar modificaciones relevantes en una escena cuando ocurren transiciones visuales o desplazamientos de la mirada, así como la distinción esencial entre affordances y significantes. Un elemento puede ofrecer teóricamente una posibilidad de interacción, pero si carece de un significante claro como un borde, un cambio de estado al pasar el cursor, un relieve sutil o una etiqueta coherente el usuario puede ignorarlo por completo o intentar interactuar con zonas que no admiten ninguna acción, generando frustración y pérdida de confianza en el sistema."
+          "La percepción en la Interacción Humano-Computadora no consiste en una simple captura pasiva de luz, sonido o presión, sino en un proceso activo de organización e interpretación mediante el cual el cerebro construye significado a partir de señales sensoriales incompletas o ambiguas. En el ámbito visual, el cerebro organiza los estímulos aplicando principios como los de la psicología de la Gestalt, agrupando elementos por proximidad espacial, similitud de forma o color, continuidad de líneas, cierre de contornos y separación entre figura y fondo.",
+          "Asimismo, la fisiología del ojo y la dinámica de la atención imponen condiciones estrictas sobre cómo debe distribuirse la información en pantalla, junto con fenómenos como la ceguera al cambio y la distinción esencial entre affordances y significantes."
         ]
       },
       {
         tab: "3. Cognición",
         titulo: "3. Cognición y Memoria",
         parrafos: [
-          "La cognición reúne los procesos mentales superiores que permiten a una persona atender, comprender, razonar, recordar, aprender y resolver problemas al interactuar con la tecnología, y su eficacia está estrechamente condicionada por la arquitectura de la memoria humana. La memoria sensorial retiene durante fracciones de segundo o pocos segundos el rastro bruto de los estímulos visuales y auditivos, sirviendo como puente hacia la memoria de trabajo o a corto plazo, cuya capacidad es notablemente reducida y de duración breve si la información no se repasa o reorganiza activamente. Frente a esa estrechez operativa, la memoria a largo plazo ofrece una capacidad prácticamente ilimitada donde se almacenan conocimientos conceptuales, experiencias previas y habilidades motoras o procedimentales adquiridas con la práctica. Por ello, uno de los principios más sólidos de la IHC es favorecer el reconocimiento frente al recuerdo, presentando opciones visibles, nombres claros y estructuras familiares en lugar de obligar al usuario a memorizar códigos, rutas complejas o sintaxis ocultas entre distintas pantallas.",
-          "La gestión de estos recursos mentales se vuelve aún más determinante al analizar la carga cognitiva y la construcción de modelos mentales. Toda tarea exige un esfuerzo mental que puede dividirse conceptualmente en la complejidad intrínseca del propio problema, el esfuerzo productivo invertido en aprender y consolidar esquemas útiles, y la carga extrínseca provocada por un diseño confuso, redundante o mal organizado. Cuando la suma de estas demandas satura la memoria de trabajo, el rendimiento cae de forma abrupta, aparece la fatiga mental y la atención dividida que en la práctica suele traducirse en cambios constantes de foco entre tareas degrada tanto la velocidad como la exactitud. Un buen diseño de interfaz actúa como un andamiaje cognitivo: emplea metáforas coherentes, agrupa datos en bloques significativos (chunking), revela la complejidad de manera progresiva conforme el usuario avanza y mantiene una correspondencia transparente entre lo que el sistema muestra y el modelo mental que el usuario forma sobre su funcionamiento interno."
+          "La cognición reúne los procesos mentales superiores que permiten a una persona atender, comprender, razonar, recordar, aprender y resolver problemas al interactuar con la tecnología, y su eficacia está estrechamente condicionada por la arquitectura de la memoria humana.",
+          "Un buen diseño de interfaz actúa como un andamiaje cognitivo: emplea metáforas coherentes, agrupa datos en bloques significativos (chunking), revela la complejidad de manera progresiva y mantiene una correspondencia transparente entre lo que el sistema muestra y el modelo mental del usuario."
         ]
       },
       {
         tab: "4. Motoras",
         titulo: "4. Habilidades Motoras",
         parrafos: [
-          "Las habilidades motoras representan la etapa ejecutiva de la interacción, en la que las decisiones y planes formados a nivel cognitivo se traducen en movimientos físicos coordinados mediante músculos, articulaciones y receptores propioceptivos sobre dispositivos como el ratón, el teclado, las superficies táctiles o los controladores tridimensionales. En la interacción con sistemas señaladores, la Ley de Fitts describe matemáticamente el compromiso entre la distancia hacia un objetivo y el tamaño de dicho objetivo: cuanto más lejos se encuentra un elemento y más estrecho es su blanco, mayor tiempo y mayor control motor fino se requieren para alcanzarlo con precisión, especialmente durante la fase final de desaceleración y ajuste del puntero. Diseñar controles diminutos, dispersos o separados por márgenes escasos penaliza de manera directa a los usuarios en tareas de alta frecuencia, aumenta los clics fallidos y vuelve la interacción más fatigosa, mientras que dimensionar adecuadamente las áreas activas y acercar los comandos relevantes al foco de trabajo mejora la fluidez de forma inmediata.",
-          "Cuando la interacción deja de basarse en un cursor puntual controlado por ratón y pasa a superficies táctiles, trayectorias guiadas o gestos espaciales, surgen dinámicas motrices adicionales que exigen soluciones específicas. En las pantallas táctiles, la yema del dedo o el pulgar es mucho más ancha e imprecisa que un puntero de un píxel y además puede tapar parcialmente el objetivo justo en el momento de tocarlo, lo que obliga a ampliar las áreas de toque, separar los controles adyacentes y respetar las zonas de alcance natural de la mano. De manera similar, en desplazamientos guiados a lo largo de canales estrechos como recorrer submenús desplegables en cascada o trazar rutas delimitadas, la Ley de Steering advierte que la dificultad crece a medida que el canal se alarga o se estrecha, haciendo frecuentes los desvíos accidentales; por ello, las interfaces eficaces incorporan márgenes de tolerancia, retardos prudentes o mecanismos de selección más estables para que el movimiento físico del usuario resulte cómodo, seguro y predecible."
+          "Las habilidades motoras representan la etapa ejecutiva de la interacción, en la que las decisiones y planes formados a nivel cognitivo se traducen en movimientos físicos coordinados sobre ratón, teclado, superficies táctiles o controladores tridimensionales.",
+          "En sistemas señaladores, la Ley de Fitts describe el compromiso entre distancia y tamaño del objetivo; en superficies táctiles importa el ancho del dedo y el alcance natural; y en canales estrechos, la Ley de Steering advierte que la dificultad aumenta al alargarse o estrecharse el recorrido."
         ]
       },
       {
         tab: "5. Voz y Palabras",
         titulo: "5. Computación con Palabras, Reconocimiento y Síntesis de Voz",
         parrafos: [
-          "La computación con palabras, el reconocimiento automático del habla y la síntesis de voz representan distintas dimensiones de una misma aspiración en la IHC: permitir que las personas interactúen con los sistemas informáticos utilizando un lenguaje más cercano a la comunicación humana natural, reduciendo la necesidad de traducir intenciones a comandos rígidos o estructuras formales. Desde la perspectiva de la Computación con Palabras impulsada por Lotfi Zadeh, el lenguaje cotidiano no opera con valores exactos ni fronteras rígidas de verdadero o falso, sino con términos graduales, matices y expresiones cargadas de vaguedad útil, como indicar que algo está cerca, que un ajuste debe ser moderado o que una condición es bastante probable. Al modelar estos conceptos mediante lógica difusa y reglas lingüísticas, los sistemas pueden interpretar especificaciones aproximadas y responder de manera estable en escenarios reales donde los datos son ruidosos, incompletos o difíciles de expresar con fórmulas exactas.",
-          "Por su parte, el Reconocimiento Automático del Habla (ASR) y la Síntesis de Voz (TTS) abordan la conversión bidireccional entre el sonido articulado y el texto estructurado, aunque cada uno enfrenta desafíos técnicos y de usabilidad particulares. En el reconocimiento de voz, la señal acústica continua debe segmentarse, filtrarse frente al ruido ambiental y decodificarse considerando acentos, ritmos de habla, homófonos, puntuación implícita y términos especializados, mientras que en la interfaz surge el reto de la descubribilidad, ya que el usuario no siempre ve de antemano qué puede decir o cómo reformular una orden si el sistema no comprende. En sentido inverso, la síntesis de voz moderna no se limita a encadenar fragmentos de audio, sino que analiza el texto para normalizar números, siglas y abreviaturas, determina la entonación, las pausas y el énfasis prosódico, y genera una forma de onda natural; aun así, una prosodia monótona, una lectura literal de símbolos o la ausencia de interrupción fluida cuando el usuario desea hablar mientras el sistema responde pueden deteriorar rápidamente la experiencia conversacional."
+          "La computación con palabras, el reconocimiento automático del habla (ASR) y la síntesis de voz (TTS) buscan permitir una interacción más cercana al lenguaje humano natural.",
+          "Desde la computación con palabras de Lotfi Zadeh hasta el procesamiento acústico y prosódico moderno, estos enfoques enfrentan retos como el ruido ambiental, la descubribilidad de comandos y la naturalidad conversacional."
         ]
       },
       {
         tab: "6. BCI",
         titulo: "6. Interfaces Mente-Computadora",
         parrafos: [
-          "Las Interfaces Mente-Computadora (BCI) llevan la interacción humano-computadora a un plano directo al establecer un canal de comunicación entre la actividad del sistema nervioso central y un dispositivo externo sin depender de la vía neuromuscular habitual del habla o el movimiento corporal. Su funcionamiento se articula como un ciclo continuo en el que se captan señales neurofisiológicas, se filtran para aislar las bandas de frecuencia o patrones relevantes y atenuar artefactos como el parpadeo, la actividad muscular o el ruido eléctrico, se extraen características distintivas y se traducen mediante algoritmos de decodificación en acciones o comandos sobre una aplicación, prótesis o entorno digital. Este proceso se apoya de manera decisiva en la retroalimentación en tiempo real, ya que observar el efecto de la propia intención permite que el cerebro aproveche su plasticidad para adaptar y estabilizar los patrones neuronales asociados al control del sistema.",
-          "En la práctica, las BCI se clasifican según su grado de invasividad y se diseñan en torno a distintos paradigmas neurofisiológicos, cada uno con ventajas y compromisos claros. Las soluciones no invasivas como la electroencefalografía (EEG) o la espectroscopía funcional del infrarrojo cercano (fNIRS) resultan accesibles, portátiles y seguras al emplear sensores externos, pero sufren atenuación de señal, menor resolución espacial y alta sensibilidad a interferencias; las semi-invasivas reducen parte de esa degradación al situarse sobre la corteza sin penetrar el tejido; y las invasivas alcanzan una resolución y velocidad superiores al registrar actividad neuronal más localizada, a cambio de exigir procedimientos quirúrgicos y afrontar retos de biocompatibilidad y estabilidad a largo plazo. A ello se suman dificultades transversales como la baja relación señal-ruido, la variabilidad de la señal a lo largo del tiempo por fatiga o cambios de atención, y exigencias éticas fundamentales relacionadas con la privacidad de los datos cerebrales, la seguridad del sistema y la autonomía del usuario."
+          "Las Interfaces Mente-Computadora (BCI) establecen un canal directo entre la actividad del sistema nervioso central y un dispositivo externo sin depender de la vía neuromuscular habitual.",
+          "Se clasifican en no invasivas (EEG, fNIRS), semi-invasivas e invasivas, y requieren retroalimentación en tiempo real, filtrado de señales y resguardo ético de los datos cerebrales."
         ]
       },
       {
         tab: "7. Emergentes",
         titulo: "7. Nuevos Tipos de Interfaces Emergentes",
         parrafos: [
-          "Las interfaces emergentes reflejan el tránsito desde la interacción centrada en pantallas aisladas y dispositivos de escritorio hacia entornos más integrados, sensibles al contexto y adaptados al cuerpo y al espacio físico del usuario. En la computación espacial y la realidad extendida (XR), la interfaz se despliega alrededor de la persona combinando entornos virtuales, elementos superpuestos sobre el mundo real, seguimiento de mirada, gestos y espacio tridimensional, lo que obliga a cuidar aspectos críticos como el confort visual, la latencia entre movimiento y renderizado y la fatiga física al operar en el aire durante periodos prolongados. Paralelamente, las interfaces tangibles devuelven protagonismo a los objetos físicos manipulables como controles directos del estado digital, logrando que manipular piezas, superficies o modelos en el espacio físico resulte intuitivo y colaborativo sin separar la acción manual de la información que responde a ella.",
-          "La evolución contemporánea también amplía la retroalimentación y la modalidad de interacción mediante tecnologías hápticas avanzadas, sistemas multimodales y agentes asistidos por inteligencia artificial, así como interfaces vestibles y biológicas. Las superficies y dispositivos hápticos modernos buscan transmitir texturas, resistencia o sensaciones localizadas incluso mediante ultrasonido o actuadores de fuerza para confirmar acciones o guiar movimientos sin saturar la vista ni el oído, mientras que los enfoques multimodales combinan voz, mirada, toque y contexto para comprender solicitudes más naturales y flexibles. A su vez, los sensores corporales, biosensores y dispositivos de captura muscular sutil abren la puerta a interacciones discretas o asistivas que responden a microgestos o señales fisiológicas; sin embargo, cuanto más invisible, proactiva o integrada se vuelve una interfaz, mayor es la responsabilidad del diseñador para preservar la previsibilidad, la transparencia sobre lo que hace el sistema y el control efectivo del usuario."
+          "Las interfaces emergentes amplían la interacción hacia entornos espaciales, realidad extendida (XR), interfaces tangibles, hápticas, multimodales, vestibles y agentes asistidos por inteligencia artificial.",
+          "A medida que las interfaces se vuelven más integradas y proactivas, cobra mayor importancia preservar la previsibilidad, la transparencia y el control efectivo del usuario."
         ]
       }
     ];
 
-    const objetivo = document.querySelector("#objetivo-ar");
+    const estadoObjeto = document.querySelector("#estado-objeto");
+    const btnPlay3d = document.querySelector("#btn-play-3d");
     const videoAr = document.querySelector("#video-ar");
     const videoPreviewWrap = document.querySelector("#video-preview-wrap");
     const videoPreview = document.querySelector("#video-preview");
@@ -324,7 +447,90 @@
     const seccionTitulo = document.querySelector("#seccion-titulo");
     const seccionTexto = document.querySelector("#seccion-texto");
 
+    const posIniciales = {
+      "obj-video": { pos: "0 0.2 -2.6", rot: "0 0 0", scale: "1 1 1" },
+      "obj-cubo": { pos: "-1.55 -0.35 -2.5", rot: "0 0 0", scale: "1 1 1" },
+      "obj-octa": { pos: "1.55 -0.35 -2.5", rot: "0 0 0", scale: "1 1 1" }
+    };
+
+    let objetoSeleccionado = document.querySelector("#obj-video");
+    let arrastrando = false;
+    let ultimoX = 0;
+    let ultimoY = 0;
     let indiceActual = 0;
+
+    function seleccionarObjeto(el) {
+      objetoSeleccionado = el;
+      estadoObjeto.textContent = "Objeto seleccionado: " + (el.dataset.nombre || el.id);
+    }
+
+    document.querySelectorAll(".movible").forEach((el) => {
+      el.addEventListener("mousedown", (e) => {
+        e.stopPropagation();
+        seleccionarObjeto(el);
+        arrastrando = true;
+        ultimoX = e.clientX;
+        ultimoY = e.clientY;
+      });
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!arrastrando || !objetoSeleccionado) return;
+      const dx = (e.clientX - ultimoX) * 0.008;
+      const dy = (e.clientY - ultimoY) * 0.008;
+      ultimoX = e.clientX;
+      ultimoY = e.clientY;
+
+      const p = objetoSeleccionado.getAttribute("position");
+      objetoSeleccionado.setAttribute("position", {
+        x: p.x + dx,
+        y: p.y - dy,
+        z: p.z
+      });
+    });
+
+    window.addEventListener("mouseup", () => {
+      arrastrando = false;
+    });
+
+    document.querySelectorAll("[data-mover]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!objetoSeleccionado) return;
+        const accion = btn.dataset.mover;
+        const p = objetoSeleccionado.getAttribute("position");
+        const r = objetoSeleccionado.getAttribute("rotation");
+        const s = objetoSeleccionado.getAttribute("scale");
+
+        if (accion === "arriba") objetoSeleccionado.setAttribute("position", { x: p.x, y: p.y + 0.25, z: p.z });
+        if (accion === "abajo") objetoSeleccionado.setAttribute("position", { x: p.x, y: p.y - 0.25, z: p.z });
+        if (accion === "izq") objetoSeleccionado.setAttribute("position", { x: p.x - 0.25, y: p.y, z: p.z });
+        if (accion === "der") objetoSeleccionado.setAttribute("position", { x: p.x + 0.25, y: p.y, z: p.z });
+        if (accion === "adelante") objetoSeleccionado.setAttribute("position", { x: p.x, y: p.y, z: p.z + 0.35 });
+        if (accion === "atras") objetoSeleccionado.setAttribute("position", { x: p.x, y: p.y, z: p.z - 0.35 });
+        if (accion === "rotar") objetoSeleccionado.setAttribute("rotation", { x: r.x, y: r.y + 25, z: r.z });
+        if (accion === "escala+") {
+          const factor = s.x > 1.6 ? 1 : s.x + 0.2;
+          objetoSeleccionado.setAttribute("scale", { x: factor, y: factor, z: factor });
+        }
+        if (accion === "reset") {
+          const ini = posIniciales[objetoSeleccionado.id];
+          if (ini) {
+            objetoSeleccionado.setAttribute("position", ini.pos);
+            objetoSeleccionado.setAttribute("rotation", ini.rot);
+            objetoSeleccionado.setAttribute("scale", ini.scale);
+          }
+        }
+      });
+    });
+
+    btnPlay3d.addEventListener("click", () => {
+      if (videoAr.paused) {
+        videoAr.muted = false;
+        videoAr.play().catch(() => {});
+      } else {
+        videoAr.pause();
+      }
+    });
 
     function detenerVoz() {
       if ("speechSynthesis" in window) {
@@ -336,12 +542,9 @@
     function renderizarSeccion(index) {
       indiceActual = index;
       detenerVoz();
-
-      const botones = tabsContainer.querySelectorAll(".tab-btn");
-      botones.forEach((btn, i) => {
+      tabsContainer.querySelectorAll(".tab-btn").forEach((btn, i) => {
         btn.classList.toggle("activa", i === index);
       });
-
       const sec = secciones[index];
       seccionTitulo.textContent = sec.titulo;
       seccionTexto.innerHTML = sec.parrafos.map((p) => `<p>${p}</p>`).join("");
@@ -358,16 +561,6 @@
     });
 
     renderizarSeccion(0);
-
-    objetivo.addEventListener("targetFound", () => {
-      btnReabrir.style.display = "none";
-      infoPanel.style.display = "flex";
-      videoAr.play().catch(() => {});
-    });
-
-    objetivo.addEventListener("targetLost", () => {
-      videoAr.pause();
-    });
 
     btnMinimizar.addEventListener("click", () => {
       infoPanel.style.display = "none";
@@ -395,10 +588,7 @@
     });
 
     btnVoz.addEventListener("click", () => {
-      if (!("speechSynthesis" in window)) {
-        alert("Tu navegador no soporta lectura en voz alta.");
-        return;
-      }
+      if (!("speechSynthesis" in window)) return;
       if (window.speechSynthesis.speaking) {
         detenerVoz();
         return;
