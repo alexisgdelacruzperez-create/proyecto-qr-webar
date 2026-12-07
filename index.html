@@ -220,7 +220,7 @@
   <div id="panel-texto">
     <div class="panel-head">
       <div>
-        <small>Alexis Gabriel De la Cruz Perez (16-EISN-1-171)</small>
+        <small>Alexis Gabriel De la Cruz Perez (16-EISN-1-171) · v1.0.3-build1</small>
         <h3>TEMA II: Aspectos Psicológicos de la IHC e Interfaces Emergentes</h3>
       </div>
       <button id="btn-cerrar">Cerrar</button>
@@ -295,7 +295,7 @@
         <a-video
           id="video-3d-mesh"
           class="interactivo-3d"
-          src="./video.mp4"
+          src="./video.mp4?v=1.0.3-build1"
           position="0 0.09 0.015"
           width="1.26"
           height="0.71"
@@ -317,6 +317,8 @@
   </a-scene>
 
   <script>
+    const CACHE_VERSION = "v1.0.3-build1";
+
     const temas = [
       {
         titulo: "1. Desempeño Humano",
@@ -400,11 +402,11 @@
         const img = new Image();
         img.crossOrigin = "anonymous";
         img.onload = () => {
-          fondoCielo3d.setAttribute("material", "src", ruta);
+          fondoCielo3d.setAttribute("material", "src", `${ruta}?v=${CACHE_VERSION}`);
           fondoCielo3d.setAttribute("color", "#ffffff");
         };
         img.onerror = probarFondo;
-        img.src = ruta + "?t=" + Date.now();
+        img.src = `${ruta}?v=${CACHE_VERSION}`;
       }
 
       probarFondo();
@@ -449,10 +451,10 @@
         const img = new Image();
         img.crossOrigin = "anonymous";
         img.onload = () => {
-          planoImagen3d.setAttribute("material", "src", ruta);
+          planoImagen3d.setAttribute("material", "src", `${ruta}?v=${CACHE_VERSION}`);
         };
         img.onerror = probarSiguiente;
-        img.src = ruta + "?t=" + Date.now();
+        img.src = `${ruta}?v=${CACHE_VERSION}`;
       }
 
       probarSiguiente();
